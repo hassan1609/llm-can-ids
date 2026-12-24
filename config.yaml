@@ -1,0 +1,43 @@
+# Datasets: one normal (attack-free) capture for the profile, then attack captures.
+# HCRL Car-Hacking: download from the HCRL site (free for research, cite it).
+# ROAD (ORNL): candump logs + attack metadata; convert labels to an intervals CSV (start_s,end_s,id_hex).
+datasets:
+  synthetic:
+    format: hcrl
+    normal: data/synthetic/normal.csv
+    attacks:
+      dos: data/synthetic/dos.csv
+      fuzzy: data/synthetic/fuzzy.csv
+      spoofing: data/synthetic/spoof.csv
+      masquerade: data/synthetic/masquerade.csv
+  hcrl:
+    format: hcrl
+    normal: data/raw/hcrl/normal_run_data.txt     # attack-free capture (convert to the CSV format if needed)
+    attacks:
+      dos: data/raw/hcrl/DoS_dataset.csv
+      fuzzy: data/raw/hcrl/Fuzzy_dataset.csv
+      spoofing_gear: data/raw/hcrl/gear_dataset.csv
+      spoofing_rpm: data/raw/hcrl/RPM_dataset.csv
+  road:
+    format: candump
+    normal: data/raw/road/ambient_dyno_drive_basic_long.log
+    attacks:
+      masquerade_speed: {log: data/raw/road/correlated_signal_attack_1_masquerade.log, intervals: data/raw/road/correlated_signal_attack_1.intervals.csv}
+      fuzzing: {log: data/raw/road/fuzzing_attack_1.log, intervals: data/raw/road/fuzzing_attack_1.intervals.csv}
+
+window:
+  frames: 200            # consecutive frames per window
+  min_injected_frac: 0.01
+  per_type_test: 60      # attack windows per type in the test set
+  normal_test: 120       # normal windows in the test set (from attack files' clean periods + normal capture)
+  seed: 0
+
+models:
+  claude: {provider: claude_cli, model: default}
+  codex:  {provider: codex_cli,  model: default}
+  gemini: {provider: gemini_cli, model: default}
+
+run:
+  views: [raw, summary]  # ablation
+  repeats: 1
+  max_tokens: 1500
