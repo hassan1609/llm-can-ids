@@ -35,7 +35,7 @@ window:
 models:
   claude: {provider: claude_cli, model: default}
   codex:  {provider: codex_cli,  model: default}
-  gemini: {provider: gemini_cli, model: default}
+  gemini: {provider: antigravity_cli, model: default}   # Gemini via Antigravity (agy); gemini_cli also works
 
 run:
   views: [raw, summary]  # ablation

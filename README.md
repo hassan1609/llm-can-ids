@@ -36,7 +36,7 @@ Data (not redistributed; cite the datasets):
 - **HCRL Car-Hacking:** request/download from the HCRL datasets page, then place the CSVs under `data/raw/hcrl/`.
 - **ROAD:** download from ORNL; place the logs under `data/raw/road/` and write an intervals CSV (`start_s,end_s,id_hex`) per attack log from its metadata.
 
-Models: `claude_cli`, `codex_cli`, `gemini_cli` use your subscriptions; API providers are also supported (see `eval/llm.py`).
+Models: `claude_cli`, `codex_cli`, `antigravity_cli` (or `gemini_cli`) use your subscriptions; API providers are also supported (see `eval/llm.py`).
 
 ## Running
 
