@@ -338,8 +338,11 @@ def _anthropic_parts(user: str | list[dict[str, Any]]) -> Any:
 def _mock_reply(system: str, user: Any) -> str:
     """A fixed, schema-valid answer so pipelines can be tested offline."""
     s = system.lower()
-    if "embedded c developer" in s:
-        return "```c\n#include \"task.h\"\n/* mock: no implementation */\n```"
+    if "can bus" in s:
+        u = str(user)
+        att = "000 " in u or " 0.615" in u
+        return json.dumps({"verdict": "attack" if att else "normal", "attack_type": "dos" if att else "none",
+                           "suspicious_ids": ["000"] if att else [], "confidence": 0.6, "reason": "mock"})
     if "embedded rtos" in s:
         return json.dumps(
             {
